@@ -71,9 +71,9 @@ proxy-groups:
   - name: 🍎 苹果服务
     type: select
     proxies:
-      - DIRECT
       - 🚀 节点选择
       - 🚀 手动切换
+      - DIRECT
 
   - name: 🎮 游戏平台
     type: select
@@ -197,6 +197,13 @@ rule-providers:
     path: ./ruleset/AppleCN.yaml
     interval: 86400
 
+  Apple:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.yaml
+    path: ./ruleset/Apple.yaml
+    interval: 86400
+
   Games:
     type: http
     behavior: domain
@@ -244,7 +251,8 @@ rules:
   - RULE-SET,Telegram,📲 电报消息
   - RULE-SET,GitHub,🚀 节点选择
   - RULE-SET,Microsoft,Ⓜ️ 微软服务
-  - RULE-SET,AppleCN,🍎 苹果服务
+  - RULE-SET,AppleCN,🎯 全球直连
+  - RULE-SET,Apple,🍎 苹果服务
   - RULE-SET,Games,🎮 游戏平台
 
   # 兜底规则
