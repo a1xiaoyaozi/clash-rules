@@ -54,6 +54,13 @@ proxy-groups:
       - 🚀 手动切换
       - DIRECT
 
+  - name: 📢 谷歌服务
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - 🚀 手动切换
+      - DIRECT
+
   - name: Ⓜ️ 微软服务
     type: select
     proxies:
@@ -134,6 +141,20 @@ rule-providers:
     path: ./ruleset/Netflix.yaml
     interval: 86400
 
+  GoogleCN:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-cn.yaml
+    path: ./ruleset/GoogleCN.yaml
+    interval: 86400
+
+  Google:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.yaml
+    path: ./ruleset/Google.yaml
+    interval: 86400
+
   YouTube:
     type: http
     behavior: domain
@@ -160,6 +181,13 @@ rule-providers:
     behavior: domain
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.yaml
     path: ./ruleset/Microsoft.yaml
+    interval: 86400
+
+  GitHub:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.yaml
+    path: ./ruleset/GitHub.yaml
     interval: 86400
 
   AppleCN:
@@ -206,12 +234,15 @@ rules:
   - GEOIP,LAN,🎯 全球直连,no-resolve
   - RULE-SET,AdsAll,🛑 全球拦截
 
-  # 常见服务分流
+  # 常见服务分流 （注意顺序！Clash 规则是从上往下匹配的）
+  - RULE-SET,GoogleCN,🎯 全球直连
   - RULE-SET,AIServices,💬 AI 服务
   - RULE-SET,Netflix,🎥 流媒体
   - RULE-SET,YouTube,🎥 流媒体
   - RULE-SET,Disney,🎥 流媒体
+  - RULE-SET,Google,📢 谷歌服务
   - RULE-SET,Telegram,📲 电报消息
+  - RULE-SET,GitHub,🚀 节点选择
   - RULE-SET,Microsoft,Ⓜ️ 微软服务
   - RULE-SET,AppleCN,🍎 苹果服务
   - RULE-SET,Games,🎮 游戏平台
