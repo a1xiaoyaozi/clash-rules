@@ -25,11 +25,11 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 50
-    proxies: []
+    include-all: true
 
   - name: 🚀 手动切换
     type: select
-    proxies: []
+    include-all: true
 
   - name: 💬 AI 服务
     type: select
